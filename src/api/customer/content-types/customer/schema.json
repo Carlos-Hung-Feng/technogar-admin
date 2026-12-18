@@ -21,7 +21,8 @@
     },
     "Telephone": {
       "type": "string",
-      "required": true
+      "required": true,
+      "unique": true
     },
     "Address": {
       "type": "richtext",
@@ -41,7 +42,7 @@
     },
     "Identifier": {
       "type": "string",
-      "required": true,
+      "required": false,
       "unique": true
     },
     "LastPurchaseDate": {

@@ -4,7 +4,8 @@
   "info": {
     "singularName": "purchase-order-product",
     "pluralName": "purchase-order-products",
-    "displayName": "Purchase Order_Product"
+    "displayName": "Purchase Order_Product",
+    "description": ""
   },
   "options": {
     "draftAndPublish": true
@@ -31,6 +32,12 @@
     },
     "Price": {
       "type": "decimal",
+      "required": true
+    },
+    "RemainingQuantity": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
       "required": true
     }
   }

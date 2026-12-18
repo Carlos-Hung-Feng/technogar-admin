@@ -1,0 +1,68 @@
+{
+  "kind": "collectionType",
+  "collectionName": "payroll_records",
+  "info": {
+    "singularName": "payroll-record",
+    "pluralName": "payroll-records",
+    "displayName": "Payroll_Record",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Employee": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::employee.employee",
+      "inversedBy": "Payroll_Records"
+    },
+    "PayrollType": {
+      "type": "enumeration",
+      "enum": [
+        "biweekly",
+        "monthly",
+        "extra"
+      ],
+      "required": true,
+      "default": "biweekly"
+    },
+    "PeriodStart": {
+      "type": "date",
+      "required": true
+    },
+    "PeriodEnd": {
+      "type": "date",
+      "required": true
+    },
+    "PaymentDate": {
+      "type": "date",
+      "required": false
+    },
+    "TotalAmount": {
+      "type": "decimal",
+      "required": true,
+      "default": 0
+    },
+    "Status": {
+      "type": "enumeration",
+      "enum": [
+        "draft",
+        "pending",
+        "paid"
+      ],
+      "default": "draft",
+      "required": true
+    },
+    "Note": {
+      "type": "richtext"
+    },
+    "Payroll_Items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::payroll-item.payroll-item",
+      "mappedBy": "Payroll_Record"
+    }
+  }
+}

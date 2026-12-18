@@ -33,6 +33,15 @@
       "relation": "oneToMany",
       "target": "api::customer.customer",
       "mappedBy": "Payment_Method"
+    },
+    "PaymentBehavior": {
+      "type": "enumeration",
+      "enum": [
+        "cash",
+        "exact_amount",
+        "custom"
+      ],
+      "required": true
     }
   }
 }

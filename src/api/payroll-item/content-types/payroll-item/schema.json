@@ -1,0 +1,72 @@
+{
+  "kind": "collectionType",
+  "collectionName": "payroll_items",
+  "info": {
+    "singularName": "payroll-item",
+    "pluralName": "payroll-items",
+    "displayName": "Payroll_Item",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Payroll_Record": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::payroll-record.payroll-record",
+      "inversedBy": "Payroll_Items"
+    },
+    "ItemType": {
+      "type": "enumeration",
+      "enum": [
+        "earning",
+        "deduction"
+      ],
+      "required": true,
+      "default": "earning"
+    },
+    "Description": {
+      "type": "string",
+      "required": true
+    },
+    "Amount": {
+      "type": "decimal",
+      "required": true,
+      "default": 0
+    },
+    "Note": {
+      "type": "richtext"
+    },
+    "Commissions": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::commission.commission",
+      "mappedBy": "Payroll_Item"
+    },
+    "Category": {
+      "type": "enumeration",
+      "enum": [
+        "salary",
+        "commission",
+        "bonus",
+        "advance",
+        "penalty",
+        "tax",
+        "other"
+      ],
+      "required": true,
+      "default": "salary"
+    },
+    "SourceType": {
+      "type": "enumeration",
+      "enum": [
+        "automatic",
+        "manual"
+      ],
+      "required": true,
+      "default": "manual"
+    }
+  }
+}
