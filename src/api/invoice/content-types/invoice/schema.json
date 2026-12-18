@@ -54,9 +54,6 @@
       "default": "Pending",
       "required": true
     },
-    "Note": {
-      "type": "richtext"
-    },
     "InvoiceNumber": {
       "type": "string",
       "required": true,
@@ -94,6 +91,30 @@
       "relation": "oneToMany",
       "target": "api::credit-note.credit-note",
       "mappedBy": "Created_From_Invoice"
+    },
+    "Commissions": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::commission.commission",
+      "mappedBy": "Invoice"
+    },
+    "Note": {
+      "type": "string"
+    },
+    "Delivery_Info": {
+      "displayName": "delivery-info",
+      "type": "component",
+      "repeatable": false,
+      "component": "invoice.delivery-info"
+    },
+    "DeliveryMethod": {
+      "type": "enumeration",
+      "enum": [
+        "pickup",
+        "delivery"
+      ],
+      "required": true,
+      "default": "pickup"
     }
   }
 }

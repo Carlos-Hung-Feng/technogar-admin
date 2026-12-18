@@ -1,0 +1,93 @@
+{
+  "kind": "collectionType",
+  "collectionName": "employees",
+  "info": {
+    "singularName": "employee",
+    "pluralName": "employees",
+    "displayName": "Employee",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Name": {
+      "type": "string",
+      "required": true
+    },
+    "Telephone": {
+      "type": "string",
+      "required": true
+    },
+    "BaseSalary_Monthly": {
+      "type": "decimal",
+      "required": true
+    },
+    "Active": {
+      "type": "boolean",
+      "default": true,
+      "required": true
+    },
+    "HireDate": {
+      "type": "date",
+      "required": true
+    },
+    "Note": {
+      "type": "richtext"
+    },
+    "Position": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::position.position",
+      "inversedBy": "Employees"
+    },
+    "Commissions": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::commission.commission",
+      "mappedBy": "Employees"
+    },
+    "Photo": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "Documents": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "DocumentType": {
+      "type": "enumeration",
+      "enum": [
+        "national_id",
+        "passport"
+      ],
+      "required": true,
+      "default": "national_id"
+    },
+    "DocumentNumber": {
+      "type": "string",
+      "required": true
+    },
+    "Email": {
+      "type": "email"
+    },
+    "Payroll_Records": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::payroll-record.payroll-record",
+      "mappedBy": "Employee"
+    }
+  }
+}

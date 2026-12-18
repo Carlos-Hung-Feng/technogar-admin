@@ -1,0 +1,69 @@
+{
+  "kind": "collectionType",
+  "collectionName": "commission_configurations",
+  "info": {
+    "singularName": "commission-configuration",
+    "pluralName": "commission-configurations",
+    "displayName": "Commission_Configuration",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "PriceType": {
+      "type": "enumeration",
+      "enum": [
+        "Retail",
+        "Wholesale"
+      ]
+    },
+    "CalculationMethod": {
+      "type": "enumeration",
+      "enum": [
+        "Percentage",
+        "Fixed_Amount"
+      ],
+      "required": true,
+      "default": "Percentage"
+    },
+    "BaseValue": {
+      "type": "integer",
+      "required": true
+    },
+    "Target": {
+      "type": "decimal",
+      "required": false
+    },
+    "TargetValue": {
+      "type": "integer",
+      "required": false
+    },
+    "Active": {
+      "type": "boolean",
+      "default": true,
+      "required": true
+    },
+    "Note": {
+      "type": "string"
+    },
+    "Commission_Type": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::commission-type.commission-type",
+      "inversedBy": "Commission_Configurations"
+    },
+    "Name": {
+      "type": "string",
+      "unique": false,
+      "required": true
+    },
+    "Commissions": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::commission.commission",
+      "mappedBy": "Commission_Configuration"
+    }
+  }
+}

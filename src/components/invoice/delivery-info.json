@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_invoice_delivery_infos",
+  "info": {
+    "displayName": "delivery-info",
+    "icon": "pinMap",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "RecipientName": {
+      "type": "string"
+    },
+    "Phone": {
+      "type": "string"
+    },
+    "Reference": {
+      "type": "text"
+    },
+    "Note": {
+      "type": "string"
+    }
+  }
+}

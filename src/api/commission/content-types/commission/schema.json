@@ -1,0 +1,65 @@
+{
+  "kind": "collectionType",
+  "collectionName": "commissions",
+  "info": {
+    "singularName": "commission",
+    "pluralName": "commissions",
+    "displayName": "Commission",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Employees": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::employee.employee",
+      "inversedBy": "Commissions"
+    },
+    "Invoice": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::invoice.invoice",
+      "inversedBy": "Commissions"
+    },
+    "CalculationBase": {
+      "type": "decimal",
+      "required": true
+    },
+    "Note": {
+      "type": "richtext"
+    },
+    "Payroll_Item": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::payroll-item.payroll-item",
+      "inversedBy": "Commissions"
+    },
+    "Commission_Type": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::commission-type.commission-type",
+      "inversedBy": "Commissions"
+    },
+    "Status": {
+      "type": "enumeration",
+      "enum": [
+        "pending",
+        "approved",
+        "pending_payment",
+        "paid",
+        "cancelled"
+      ],
+      "default": "pending",
+      "required": false
+    },
+    "Commission_Configuration": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::commission-configuration.commission-configuration",
+      "inversedBy": "Commissions"
+    }
+  }
+}

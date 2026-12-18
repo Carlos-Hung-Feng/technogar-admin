@@ -857,6 +857,159 @@ export interface ApiCategoryCategory extends Schema.CollectionType {
   };
 }
 
+export interface ApiCommissionCommission extends Schema.CollectionType {
+  collectionName: 'commissions';
+  info: {
+    singularName: 'commission';
+    pluralName: 'commissions';
+    displayName: 'Commission';
+    description: '';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    Employees: Attribute.Relation<
+      'api::commission.commission',
+      'manyToOne',
+      'api::employee.employee'
+    >;
+    Invoice: Attribute.Relation<
+      'api::commission.commission',
+      'manyToOne',
+      'api::invoice.invoice'
+    >;
+    CalculationBase: Attribute.Decimal & Attribute.Required;
+    Note: Attribute.RichText;
+    Payroll_Item: Attribute.Relation<
+      'api::commission.commission',
+      'manyToOne',
+      'api::payroll-item.payroll-item'
+    >;
+    Commission_Type: Attribute.Relation<
+      'api::commission.commission',
+      'manyToOne',
+      'api::commission-type.commission-type'
+    >;
+    Status: Attribute.Enumeration<
+      ['pending', 'approved', 'pending_payment', 'paid', 'cancelled']
+    > &
+      Attribute.DefaultTo<'pending'>;
+    Commission_Configuration: Attribute.Relation<
+      'api::commission.commission',
+      'manyToOne',
+      'api::commission-configuration.commission-configuration'
+    >;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::commission.commission',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::commission.commission',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiCommissionConfigurationCommissionConfiguration
+  extends Schema.CollectionType {
+  collectionName: 'commission_configurations';
+  info: {
+    singularName: 'commission-configuration';
+    pluralName: 'commission-configurations';
+    displayName: 'Commission_Configuration';
+    description: '';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    PriceType: Attribute.Enumeration<['Retail', 'Wholesale']>;
+    CalculationMethod: Attribute.Enumeration<['Percentage', 'Fixed_Amount']> &
+      Attribute.Required &
+      Attribute.DefaultTo<'Percentage'>;
+    BaseValue: Attribute.Integer & Attribute.Required;
+    Target: Attribute.Decimal;
+    TargetValue: Attribute.Integer;
+    Active: Attribute.Boolean & Attribute.Required & Attribute.DefaultTo<true>;
+    Note: Attribute.String;
+    Commission_Type: Attribute.Relation<
+      'api::commission-configuration.commission-configuration',
+      'manyToOne',
+      'api::commission-type.commission-type'
+    >;
+    Name: Attribute.String & Attribute.Required;
+    Commissions: Attribute.Relation<
+      'api::commission-configuration.commission-configuration',
+      'oneToMany',
+      'api::commission.commission'
+    >;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::commission-configuration.commission-configuration',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::commission-configuration.commission-configuration',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiCommissionTypeCommissionType extends Schema.CollectionType {
+  collectionName: 'commission_types';
+  info: {
+    singularName: 'commission-type';
+    pluralName: 'commission-types';
+    displayName: 'Commission_Type';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    Name: Attribute.String & Attribute.Required;
+    Description: Attribute.String;
+    Commissions: Attribute.Relation<
+      'api::commission-type.commission-type',
+      'oneToMany',
+      'api::commission.commission'
+    >;
+    Commission_Configurations: Attribute.Relation<
+      'api::commission-type.commission-type',
+      'oneToMany',
+      'api::commission-configuration.commission-configuration'
+    >;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::commission-type.commission-type',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::commission-type.commission-type',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
 export interface ApiCreditNoteCreditNote extends Schema.CollectionType {
   collectionName: 'credit_notes';
   info: {
@@ -1009,7 +1162,7 @@ export interface ApiCustomerCustomer extends Schema.CollectionType {
   attributes: {
     FullName: Attribute.String & Attribute.Required;
     Email: Attribute.Email;
-    Telephone: Attribute.String & Attribute.Required;
+    Telephone: Attribute.String & Attribute.Required & Attribute.Unique;
     Address: Attribute.RichText;
     Product_Preferences: Attribute.Relation<
       'api::customer.customer',
@@ -1021,7 +1174,7 @@ export interface ApiCustomerCustomer extends Schema.CollectionType {
       'manyToOne',
       'api::payment-method.payment-method'
     >;
-    Identifier: Attribute.String & Attribute.Required & Attribute.Unique;
+    Identifier: Attribute.String & Attribute.Unique;
     LastPurchaseDate: Attribute.Date;
     Note: Attribute.RichText;
     CustomerType: Attribute.Enumeration<
@@ -1049,6 +1202,64 @@ export interface ApiCustomerCustomer extends Schema.CollectionType {
       Attribute.Private;
     updatedBy: Attribute.Relation<
       'api::customer.customer',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiEmployeeEmployee extends Schema.CollectionType {
+  collectionName: 'employees';
+  info: {
+    singularName: 'employee';
+    pluralName: 'employees';
+    displayName: 'Employee';
+    description: '';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    Name: Attribute.String & Attribute.Required;
+    Telephone: Attribute.String & Attribute.Required;
+    BaseSalary_Monthly: Attribute.Decimal & Attribute.Required;
+    Active: Attribute.Boolean & Attribute.Required & Attribute.DefaultTo<true>;
+    HireDate: Attribute.Date & Attribute.Required;
+    Note: Attribute.RichText;
+    Position: Attribute.Relation<
+      'api::employee.employee',
+      'manyToOne',
+      'api::position.position'
+    >;
+    Commissions: Attribute.Relation<
+      'api::employee.employee',
+      'oneToMany',
+      'api::commission.commission'
+    >;
+    Photo: Attribute.Media;
+    Documents: Attribute.Media;
+    DocumentType: Attribute.Enumeration<['national_id', 'passport']> &
+      Attribute.Required &
+      Attribute.DefaultTo<'national_id'>;
+    DocumentNumber: Attribute.String & Attribute.Required;
+    Email: Attribute.Email;
+    Payroll_Records: Attribute.Relation<
+      'api::employee.employee',
+      'oneToMany',
+      'api::payroll-record.payroll-record'
+    >;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::employee.employee',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::employee.employee',
       'oneToOne',
       'admin::user'
     > &
@@ -1139,7 +1350,6 @@ export interface ApiInvoiceInvoice extends Schema.CollectionType {
     Status: Attribute.Enumeration<['Pending', 'Paid', 'Canceled']> &
       Attribute.Required &
       Attribute.DefaultTo<'Pending'>;
-    Note: Attribute.RichText;
     InvoiceNumber: Attribute.String & Attribute.Required & Attribute.Unique;
     NCF: Attribute.String & Attribute.Unique;
     RNC: Attribute.String;
@@ -1160,6 +1370,16 @@ export interface ApiInvoiceInvoice extends Schema.CollectionType {
       'oneToMany',
       'api::credit-note.credit-note'
     >;
+    Commissions: Attribute.Relation<
+      'api::invoice.invoice',
+      'oneToMany',
+      'api::commission.commission'
+    >;
+    Note: Attribute.String;
+    Delivery_Info: Attribute.Component<'invoice.delivery-info'>;
+    DeliveryMethod: Attribute.Enumeration<['pickup', 'delivery']> &
+      Attribute.Required &
+      Attribute.DefaultTo<'pickup'>;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
@@ -1314,6 +1534,8 @@ export interface ApiPaymentMethodPaymentMethod extends Schema.CollectionType {
       'oneToMany',
       'api::customer.customer'
     >;
+    PaymentBehavior: Attribute.Enumeration<['cash', 'exact_amount', 'custom']> &
+      Attribute.Required;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
@@ -1325,6 +1547,150 @@ export interface ApiPaymentMethodPaymentMethod extends Schema.CollectionType {
       Attribute.Private;
     updatedBy: Attribute.Relation<
       'api::payment-method.payment-method',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiPayrollItemPayrollItem extends Schema.CollectionType {
+  collectionName: 'payroll_items';
+  info: {
+    singularName: 'payroll-item';
+    pluralName: 'payroll-items';
+    displayName: 'Payroll_Item';
+    description: '';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    Payroll_Record: Attribute.Relation<
+      'api::payroll-item.payroll-item',
+      'manyToOne',
+      'api::payroll-record.payroll-record'
+    >;
+    ItemType: Attribute.Enumeration<['earning', 'deduction']> &
+      Attribute.Required &
+      Attribute.DefaultTo<'earning'>;
+    Description: Attribute.String & Attribute.Required;
+    Amount: Attribute.Decimal & Attribute.Required & Attribute.DefaultTo<0>;
+    Note: Attribute.RichText;
+    Commissions: Attribute.Relation<
+      'api::payroll-item.payroll-item',
+      'oneToMany',
+      'api::commission.commission'
+    >;
+    Category: Attribute.Enumeration<
+      ['salary', 'commission', 'bonus', 'advance', 'penalty', 'tax', 'other']
+    > &
+      Attribute.Required &
+      Attribute.DefaultTo<'salary'>;
+    SourceType: Attribute.Enumeration<['automatic', 'manual']> &
+      Attribute.Required &
+      Attribute.DefaultTo<'manual'>;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::payroll-item.payroll-item',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::payroll-item.payroll-item',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiPayrollRecordPayrollRecord extends Schema.CollectionType {
+  collectionName: 'payroll_records';
+  info: {
+    singularName: 'payroll-record';
+    pluralName: 'payroll-records';
+    displayName: 'Payroll_Record';
+    description: '';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    Employee: Attribute.Relation<
+      'api::payroll-record.payroll-record',
+      'manyToOne',
+      'api::employee.employee'
+    >;
+    PayrollType: Attribute.Enumeration<['biweekly', 'monthly', 'extra']> &
+      Attribute.Required &
+      Attribute.DefaultTo<'biweekly'>;
+    PeriodStart: Attribute.Date & Attribute.Required;
+    PeriodEnd: Attribute.Date & Attribute.Required;
+    PaymentDate: Attribute.Date;
+    TotalAmount: Attribute.Decimal &
+      Attribute.Required &
+      Attribute.DefaultTo<0>;
+    Status: Attribute.Enumeration<['draft', 'pending', 'paid']> &
+      Attribute.Required &
+      Attribute.DefaultTo<'draft'>;
+    Note: Attribute.RichText;
+    Payroll_Items: Attribute.Relation<
+      'api::payroll-record.payroll-record',
+      'oneToMany',
+      'api::payroll-item.payroll-item'
+    >;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::payroll-record.payroll-record',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::payroll-record.payroll-record',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiPositionPosition extends Schema.CollectionType {
+  collectionName: 'positions';
+  info: {
+    singularName: 'position';
+    pluralName: 'positions';
+    displayName: 'Position';
+    description: '';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    Name: Attribute.String & Attribute.Required;
+    Description: Attribute.String;
+    Employees: Attribute.Relation<
+      'api::position.position',
+      'oneToMany',
+      'api::employee.employee'
+    >;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::position.position',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::position.position',
       'oneToOne',
       'admin::user'
     > &
@@ -1488,6 +1854,7 @@ export interface ApiPurchaseOrderProductPurchaseOrderProduct
     singularName: 'purchase-order-product';
     pluralName: 'purchase-order-products';
     displayName: 'Purchase Order_Product';
+    description: '';
   };
   options: {
     draftAndPublish: true;
@@ -1510,6 +1877,12 @@ export interface ApiPurchaseOrderProductPurchaseOrderProduct
       }> &
       Attribute.DefaultTo<1>;
     Price: Attribute.Decimal & Attribute.Required;
+    RemainingQuantity: Attribute.Integer &
+      Attribute.Required &
+      Attribute.SetMinMax<{
+        min: 0;
+      }> &
+      Attribute.DefaultTo<0>;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
@@ -1691,16 +2064,23 @@ declare module '@strapi/types' {
       'plugin::users-permissions.role': PluginUsersPermissionsRole;
       'plugin::users-permissions.user': PluginUsersPermissionsUser;
       'api::category.category': ApiCategoryCategory;
+      'api::commission.commission': ApiCommissionCommission;
+      'api::commission-configuration.commission-configuration': ApiCommissionConfigurationCommissionConfiguration;
+      'api::commission-type.commission-type': ApiCommissionTypeCommissionType;
       'api::credit-note.credit-note': ApiCreditNoteCreditNote;
       'api::credit-note-application.credit-note-application': ApiCreditNoteApplicationCreditNoteApplication;
       'api::credit-note-product.credit-note-product': ApiCreditNoteProductCreditNoteProduct;
       'api::customer.customer': ApiCustomerCustomer;
+      'api::employee.employee': ApiEmployeeEmployee;
       'api::expense.expense': ApiExpenseExpense;
       'api::invoice.invoice': ApiInvoiceInvoice;
       'api::invoice-discount.invoice-discount': ApiInvoiceDiscountInvoiceDiscount;
       'api::invoice-product.invoice-product': ApiInvoiceProductInvoiceProduct;
       'api::ncf.ncf': ApiNcfNcf;
       'api::payment-method.payment-method': ApiPaymentMethodPaymentMethod;
+      'api::payroll-item.payroll-item': ApiPayrollItemPayrollItem;
+      'api::payroll-record.payroll-record': ApiPayrollRecordPayrollRecord;
+      'api::position.position': ApiPositionPosition;
       'api::product.product': ApiProductProduct;
       'api::purchase-order.purchase-order': ApiPurchaseOrderPurchaseOrder;
       'api::purchase-order-product.purchase-order-product': ApiPurchaseOrderProductPurchaseOrderProduct;
