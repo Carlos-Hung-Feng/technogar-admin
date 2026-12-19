@@ -457,12 +457,11 @@ export default ({ strapi }) => ({
         trx?: any,
     ) {
 
-        
 
         let code: string | null = null;
 
         // Crédito Fiscal
-        if (customerRNC !== "") {
+        if (customerRNC !== "" && customerRNC !== undefined) {
 
             code = "B01";
 
@@ -620,9 +619,9 @@ export default ({ strapi }) => ({
         } = data;
 
         // Cliente
-        if (!customerId) {
-            throw new Error("Customer is required.");
-        }
+        // if (!customerId) {
+        //     throw new Error("Customer is required.");
+        // }
 
         // Método de pago
         if (!paymentMethodId) {
@@ -635,7 +634,7 @@ export default ({ strapi }) => ({
         }
 
         // Validar Customer
-        await this.getCustomer(customerId, {}, trx);
+        //await this.getCustomer(customerId, {}, trx);
 
         // Validar Payment Method
         await this.getPaymentMethod(paymentMethodId, {}, trx);
@@ -710,7 +709,7 @@ export default ({ strapi }) => ({
                 data: {
                     InvoiceNumber: await this.generateInvoiceNumber(trx),
 
-                    Customer: data.customerId,
+                    Customer: data.customerId || null,
 
                     BilledBy: data.billedById,
 
@@ -744,7 +743,7 @@ export default ({ strapi }) => ({
                         RecipientName: data.deliveryInfo.recipientName,
                         Phone: data.deliveryInfo.phone,
                         Reference: data.deliveryInfo.reference,
-                        Note: data.deliveryInfo.note
+                        Note: data.deliveryInfo.note || null
                     }: null,
 
                     publishedAt: new Date(),
