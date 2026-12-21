@@ -456,10 +456,7 @@ export default ({ strapi }) => ({
         paymentMethodId: number,
         trx?: any,
     ) {
-
-
         let code: string | null = null;
-
         // Crédito Fiscal
         if (customerRNC !== "" && customerRNC !== undefined) {
 
@@ -1309,7 +1306,7 @@ export default ({ strapi }) => ({
 
             if (data.rnc !== "" || data.paymentMethodId === 2){
                 ncf = await this.generateNCF(
-                    data.customerRNC,
+                    data.rnc,
                     data.paymentMethodId,
                     trx
                 );
