@@ -457,7 +457,6 @@ export default ({ strapi }) => ({
         trx?: any,
     ) {
         let code: string | null = null;
-
         // Crédito Fiscal
         if (customerRNC !== "" && customerRNC !== undefined) {
 
